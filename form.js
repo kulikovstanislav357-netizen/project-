@@ -25,6 +25,10 @@ function getResult(quantityText, unitValue, extraValue) {
 const form = document.querySelector("form");
 const result = document.querySelector("#result");
 
+form.addEventListener("input", function () {
+  result.textContent = "";
+});
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -35,3 +39,4 @@ form.addEventListener("submit", function (event) {
   const message = getResult(quantityText, unitValue, extraValue);
   result.textContent = itemName + ". " + message;
 });
+

@@ -25,6 +25,7 @@ const catalogItems = [
 const listContainer = document.querySelector("#catalog-list");
 const searchInput = document.querySelector("#search");
 const statusText = document.querySelector("#status");
+const STORAGE_KEY = "catalog_search_query";
 
 function renderCatalog(items) {
   if (!listContainer) return;
@@ -59,14 +60,24 @@ function renderCatalog(items) {
   }
 }
 
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim().toLowerCase();
-    const filtered = catalogItems.filter((item) =>
-      item.name.toLowerCase().includes(query)
-    );
-    renderCatalog(filtered);
-  });
+function applySearch(queryText) {
+  const query = String(queryText).trim().toLowerCase();
+  const filtered = catalogItems.filter((item) =>
+    item.name.toLowerCase().includes(query)
+  );
+  renderCatalog(filtered);
 }
 
-renderCatalog(catalogItems);
+if (searchInput) {
+  const savedQuery = localStorage.getItem(STORAGE_KEY) || "";
+  searchInput.value = savedQuery;
+  applySearch(savedQuery);
+
+  searchInput.addEventListener("input", () => {
+    const currentQuery = searchInput.value;
+    localStorage.setItem(STORAGE_KEY, currentQuery);
+    applySearch(currentQuery);
+  });
+} else {
+  renderCatalog(catalogItems);
+}
