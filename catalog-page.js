@@ -1,9 +1,10 @@
 const catalogItems = [
   {
     position: 1,
-    name: "Хлорофитум",
-    specs: "Высота 25 см · рассеянный свет",
-    description: "Лёгкие листья для подвесной полки",
+    name: "Космические шахматы",
+    price: 1200,
+    specs: "1200 ₽ · Настольная игра для 2 игроков",
+    description: "Футуристический набор шахмат для любителей стратегии",
     image: "images/item1.png"
   },
   {
@@ -35,10 +36,13 @@ function renderCatalog(items) {
     const card = document.createElement("article");
     card.className = "product-card";
 
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.name;
-    img.className = "plant-img";
+    if (item.image) {
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.name;
+      img.className = "plant-img";
+      card.append(img);
+    }
 
     const title = document.createElement("h3");
     title.textContent = item.name;
@@ -49,7 +53,7 @@ function renderCatalog(items) {
     const desc = document.createElement("p");
     desc.textContent = item.description;
 
-    card.append(img, title, specs, desc);
+    card.append(title, specs, desc);
     listContainer.append(card);
   }
 

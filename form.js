@@ -1,7 +1,7 @@
-const unitValue = 500;
-const extraValue = 150;
+const defaultUnitValue = 500;
+const defaultExtraValue = 150;
 
-function getResult(quantityText, unitValue, extraValue) {
+function getResult(quantityText, unitValue, extraValue, currency = "руб.") {
   const cleaned = String(quantityText).trim();
 
   if (cleaned === "") {
@@ -19,7 +19,7 @@ function getResult(quantityText, unitValue, extraValue) {
   }
 
   const total = quantity * unitValue + extraValue;
-  return "Итого: " + total + " руб.";
+  return "Итого: " + total + " " + currency;
 }
 
 const form = document.querySelector("form");
@@ -31,12 +31,33 @@ form.addEventListener("input", function () {
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
+  result.textContent = "";
 
   const quantityText = document.querySelector("#quantity").value;
   const select = document.querySelector("#item");
+
+  if (!select.value) {
+    result.textContent = "Выберите товар из списка";
+    return;
+  }
+
   const itemName = select.options[select.selectedIndex].text;
 
-  const message = getResult(quantityText, unitValue, extraValue);
-  result.textContent = itemName + ". " + message;
-});
+  let currentUnit = defaultUnitValue;
+  let currentExtra = defaultExtraValue;
+  let currency = "руб.";
 
+  if (select.value === "item1") {
+    currentUnit = 1200;
+    currentExtra = 0;
+    currency = "₽";
+  }
+
+  const message = getResult(quantityText, currentUnit, currentExtra, currency);
+
+  if (message.startsWith("Итого:")) {
+    result.textContent = itemName + ". " + message;
+  } else {
+    result.textContent = message;
+  }
+});
